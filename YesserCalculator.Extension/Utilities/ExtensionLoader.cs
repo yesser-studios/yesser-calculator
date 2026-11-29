@@ -13,7 +13,7 @@ public static class ExtensionLoader
         operations = [];
         exception = null;
         extension = null;
-        
+
         try
         {
             var assembly = Assembly.LoadFile(path);
@@ -35,7 +35,7 @@ public static class ExtensionLoader
         }
     }
 
-    public static OperationFactory LoadAllOperations(string directory, out IEnumerable<IExtension> extensions,
+    public static OperationFactory LoadAllOperations(IEnumerable<string> directories, out IEnumerable<IExtension> extensions,
         out IEnumerable<Exception> exceptions, out IEnumerable<string> ids)
     {
         var factory = new OperationFactory();
@@ -47,41 +47,45 @@ public static class ExtensionLoader
         exceptions = exceptionList;
         extensions = loadedExtensions;
         ids = loadedIds;
-        
+
         AppDataProvider.CreateExtensionDirectory();
-        
-        var extensionPaths = Directory.GetFiles(directory);
-        
-        foreach (var path in extensionPaths)
+
+        foreach (var directory in directories)
         {
-            var loaded = TryLoadExtension(path, out var newOperations,
-                out var exception, out var extension);
+            if (!Directory.Exists(directory)) continue;
 
-            if (!loaded)
+            var extensionPaths = Directory.GetFiles(directory);
+            foreach (var path in extensionPaths)
             {
-                Console.WriteLine($"Unable to load extension: {path}. Exception: {exception}");
-                if (exception != null)
-                    exceptionList.Add(exception);
-                continue;
-            }
+                var loaded = TryLoadExtension(path, out var newOperations,
+                    out var exception, out var extension);
 
-            if (extension == null)
-            {
-                Console.WriteLine("Extension assembly loaded but extension is null.");
-                continue;
+                if (!loaded)
+                {
+                    Console.WriteLine($"Unable to load extension: {path}. Exception: {exception}");
+                    if (exception != null)
+                        exceptionList.Add(exception);
+                    continue;
+                }
+
+                if (extension == null)
+                {
+                    Console.WriteLine("Extension assembly loaded but extension is null.");
+                    continue;
+                }
+
+                if (loadedIds.Contains(extension.Id))
+                {
+                    Console.WriteLine($"Unable to load extension of ID {extension.Id} because this ID is already loaded.");
+                    continue;
+                }
+
+                loadedIds.Add(extension.Id);
+                operations.AddRange(newOperations);
+                loadedExtensions.Add(extension);
             }
-            
-            if (loadedIds.Contains(extension.Id))
-            {
-                Console.WriteLine($"Unable to load extension of ID {extension.Id} because this ID is already loaded.");
-                continue;
-            }
-            
-            loadedIds.Add(extension.Id);
-            operations.AddRange(newOperations);
-            loadedExtensions.Add(extension);
         }
-        
+
         foreach (var operation in operations)
         {
             bool registered = factory.TryRegisterOperation(operation, out var exception);
@@ -91,5 +95,32 @@ public static class ExtensionLoader
         }
 
         return factory;
+    }
+
+    private const string FlatpakExtensionRoot = "/app/extensions";
+    public static List<string> GetExtensionPaths()
+    {
+        var list = new List<string> { AppDataProvider.ExtensionDirectoryPath };
+
+        var assembly = Assembly.GetEntryAssembly();
+        if (assembly is not null)
+        {
+            var dir = Path.GetDirectoryName(assembly.Location);
+            if (dir is not null)
+                list.Add(Path.Join(dir, "extensions"));
+        }
+        else
+        {
+            var dir = AppContext.BaseDirectory;
+            list.Add(Path.Join(dir, "extensions"));
+        }
+
+        if (!string.IsNullOrEmpty(Environment.GetEnvironmentVariable("FLATPAK_ID"))
+            && Directory.Exists(FlatpakExtensionRoot))
+        {
+            list.Add(FlatpakExtensionRoot);
+        }
+
+        return list;
     }
 }

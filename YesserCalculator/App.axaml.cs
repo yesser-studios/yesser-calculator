@@ -32,9 +32,9 @@ public partial class App : Application
             {
                 Console.Error.WriteLine($"Unable to install default operations extension due to exception: {exception}");
             }
-            
-            var factory = ExtensionLoader.LoadAllOperations(AppDataProvider.ExtensionDirectoryPath, out _, out _, out _);
-            
+
+            var factory = ExtensionLoader.LoadAllOperations(ExtensionLoader.GetExtensionPaths(), out _, out _, out _);
+
             desktop.MainWindow = new MainWindow(factory)
             {
                 DataContext = new MainWindowViewModel(factory),
