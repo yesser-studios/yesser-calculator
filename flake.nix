@@ -33,6 +33,9 @@
               libxrandr
               libxi
               libxext
+              wayland
+              libxkbcommon
+              libglvnd
             ]
           );
         };
