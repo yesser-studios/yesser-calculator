@@ -27,7 +27,22 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\YesserCalculator.BaseOperations\YesserCalculator.BaseOperations.csproj" />
+      <ProjectReference Include="..\YesserCalculator.BaseOperations\YesserCalculator.BaseOperations.csproj"
+                        ReferenceOutputAssembly="false"
+                        OutputItemType="BaseOperationsAssembly" />
       <ProjectReference Include="..\YesserCalculator.Extension\YesserCalculator.Extension.csproj" />
     </ItemGroup>
+
+    <Target Name="BaseOperationsCopyBuild" AfterTargets="Build">
+      <Copy SourceFiles="@(BaseOperationsAssembly)"
+        DestinationFolder="$(OutDir)extensions"
+        SkipUnchangedFiles="true" />
+    </Target>
+
+    <Target Name="BaseOperationsCopyPublish" AfterTargets="Publish"
+            DependsOnTargets="ResolveProjectReferences">
+      <Copy SourceFiles="@(BaseOperationsAssembly)"
+            DestinationFolder="$(PublishDir)extensions"
+            SkipUnchangedFiles="true" />
+    </Target>
 </Project>
