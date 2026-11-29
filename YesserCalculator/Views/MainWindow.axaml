@@ -70,16 +70,46 @@
                   ColumnDefinitions="100,100,100,100"
                   RowDefinitions="100,100,100,100,100"
                   x:Name="MainGrid">
-                <Button Grid.Row="2" Grid.Column="0" Command="{Binding NumberButton_OnClick}" CommandParameter="1">1</Button>
-                <Button Grid.Row="2" Grid.Column="1" Command="{Binding NumberButton_OnClick}" CommandParameter="2" Tag="2">2</Button>
-                <Button Grid.Row="2" Grid.Column="2" Command="{Binding NumberButton_OnClick}" CommandParameter="3" Tag="3">3</Button>
-                <Button Grid.Row="1" Grid.Column="0" Command="{Binding NumberButton_OnClick}" CommandParameter="4" Tag="4">4</Button>
-                <Button Grid.Row="1" Grid.Column="1" Command="{Binding NumberButton_OnClick}" CommandParameter="5" Tag="5">5</Button>
-                <Button Grid.Row="1" Grid.Column="2" Command="{Binding NumberButton_OnClick}" CommandParameter="6" Tag="6">6</Button>
-                <Button Grid.Row="0" Grid.Column="0" Command="{Binding NumberButton_OnClick}" CommandParameter="7" Tag="7">7</Button>
-                <Button Grid.Row="0" Grid.Column="1" Command="{Binding NumberButton_OnClick}" CommandParameter="8" Tag="8">8</Button>
-                <Button Grid.Row="0" Grid.Column="2" Command="{Binding NumberButton_OnClick}" CommandParameter="9" Tag="9">9</Button>
-                <Button Grid.Row="3" Grid.Column="0" Command="{Binding NumberButton_OnClick}" CommandParameter="0" Tag="0">0</Button>
+                <Button Grid.Row="2" Grid.Column="0" Command="{Binding NumberButton_OnClick}">
+                    <Button.CommandParameter><x:Int32>1</x:Int32></Button.CommandParameter>
+                    1
+                </Button>
+                <Button Grid.Row="2" Grid.Column="1" Command="{Binding NumberButton_OnClick}" Tag="2">
+                    <Button.CommandParameter><x:Int32>2</x:Int32></Button.CommandParameter>
+                    2
+                </Button>
+                <Button Grid.Row="2" Grid.Column="2" Command="{Binding NumberButton_OnClick}" Tag="3">
+                    <Button.CommandParameter><x:Int32>3</x:Int32></Button.CommandParameter>
+                    3
+                </Button>
+                <Button Grid.Row="1" Grid.Column="0" Command="{Binding NumberButton_OnClick}" Tag="4">
+                    <Button.CommandParameter><x:Int32>4</x:Int32></Button.CommandParameter>
+                    4
+                </Button>
+                <Button Grid.Row="1" Grid.Column="1" Command="{Binding NumberButton_OnClick}" Tag="5">
+                    <Button.CommandParameter><x:Int32>5</x:Int32></Button.CommandParameter>
+                    5
+                </Button>
+                <Button Grid.Row="1" Grid.Column="2" Command="{Binding NumberButton_OnClick}" Tag="6">
+                    <Button.CommandParameter><x:Int32>6</x:Int32></Button.CommandParameter>
+                    6
+                </Button>
+                <Button Grid.Row="0" Grid.Column="0" Command="{Binding NumberButton_OnClick}" Tag="7">
+                    <Button.CommandParameter><x:Int32>7</x:Int32></Button.CommandParameter>
+                    7
+                </Button>
+                <Button Grid.Row="0" Grid.Column="1" Command="{Binding NumberButton_OnClick}" Tag="8">
+                    <Button.CommandParameter><x:Int32>8</x:Int32></Button.CommandParameter>
+                    8
+                </Button>
+                <Button Grid.Row="0" Grid.Column="2" Command="{Binding NumberButton_OnClick}" Tag="9">
+                    <Button.CommandParameter><x:Int32>9</x:Int32></Button.CommandParameter>
+                    9
+                </Button>
+                <Button Grid.Row="3" Grid.Column="0" Command="{Binding NumberButton_OnClick}" Tag="0">
+                    <Button.CommandParameter><x:Int32>0</x:Int32></Button.CommandParameter>
+                    0
+                </Button>
                 <Button Grid.Row="3" Grid.Column="1" Command="{Binding DecimalSeparator_OnClick}" Content="{Binding DecimalSeparator}"></Button>
                 
                 <Button Grid.Row="4" Grid.Column="2" Grid.ColumnSpan="2" Width="194" Command="{Binding EqualsButton_OnClick}">=</Button>
