@@ -100,7 +100,7 @@ public static class ExtensionLoader
     private const string FlatpakExtensionRoot = "/app/extensions";
     public static List<string> GetExtensionPaths()
     {
-        var list = new List<string> { AppDataProvider.ExtensionDirectoryPath };
+        var list = new List<string>();
 
         var assembly = Assembly.GetEntryAssembly();
         if (assembly is not null)
@@ -120,6 +120,8 @@ public static class ExtensionLoader
         {
             list.Add(FlatpakExtensionRoot);
         }
+
+        list.Add(AppDataProvider.ExtensionDirectoryPath);
 
         return list;
     }
