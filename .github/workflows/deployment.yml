@@ -25,7 +25,9 @@ jobs:
         run: dotnet tool restore
 
       - name: Build
-        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
+        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Compress
         run: Compress-Archive ./release compress.zip
@@ -59,8 +61,10 @@ jobs:
 
       - name: Build
         run: |
-          dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./Template.app/Contents/MacOS
+          dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version="$TAG_NAME" -o ./Template.app/Contents/MacOS
           mv ./Template.app "./Yesser Calculator.app"
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Compress
         run: tar -cvzf compress.tar.gz "./Yesser Calculator.app"
@@ -92,7 +96,9 @@ jobs:
         run: dotnet tool restore
 
       - name: Build
-        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
+        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Compress
         run: tar -cvzf compress.tar.gz ./release/*
@@ -125,7 +131,9 @@ jobs:
         with:
           dotnet-version: "10.0.x"
       - name: Build
-        run: dotnet publish ${{ matrix.project }}/${{ matrix.project }}.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
+        run: dotnet publish ${{ matrix.project }}/${{ matrix.project }}.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
       - name: Upload binaries to release
         uses: svenstaro/upload-release-action@v2
         with:
@@ -154,8 +162,10 @@ jobs:
 
       - name: Build
         run: |
-          dotnet build YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version=${{ github.event.release.tag_name }}
-          dotnet pack YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
+          dotnet build YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version="$TAG_NAME"
+          dotnet pack YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Publish NuGet package
         run: |
@@ -182,7 +192,9 @@ jobs:
         run: dotnet tool restore
 
       - name: Build
-        run: dotnet pack YesserCalculator.ExtensionTemplates/YesserCalculator.ExtensionTemplates.csproj -c Release -p:PackageVersion=${{ github.event.release.tag_name }} -o ./release
+        run: dotnet pack YesserCalculator.ExtensionTemplates/YesserCalculator.ExtensionTemplates.csproj -c Release -p:PackageVersion="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Publish NuGet package
         run: |
