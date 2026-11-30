@@ -8,7 +8,7 @@ public class TangentRad : IOperation
     public double Execute(double number1, double number2)
     {
         // ReSharper disable once ConvertIfStatementToReturnStatement
-        if ((number2 / (Pi / 2) + 1) % 2 == 0) return NaN;
+        if (((number2 / (Pi / 2)) + 1) % 2 == 0) return NaN;
         
         return Math.Round(Math.Tan(number2), 15);
     }
