@@ -1,6 +1,6 @@
 using YesserCalculator.Extension;
 
-namespace YesserCalculator.BaseOperations;
+namespace YesserCalculator.Operations.Exponents;
 
 public class Factorial : IOperation
 {

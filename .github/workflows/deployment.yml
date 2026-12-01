@@ -4,13 +4,14 @@ on:
 
 name: Deployment
 
-permissions:
-  contents: write
+permissions: {}
 
 jobs:
   build-windows:
     name: Build for Windows
     runs-on: windows-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -24,8 +25,10 @@ jobs:
         run: dotnet tool restore
 
       - name: Build
-        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
-      
+        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version="$env:TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+
       - name: Compress
         run: Compress-Archive ./release compress.zip
         shell: pwsh
@@ -38,10 +41,12 @@ jobs:
           asset_name: Windows-$tag.zip
           tag: ${{ github.ref }}
           overwrite: true
-  
+
   build-mac:
     name: Build for Mac
     runs-on: macos-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -56,8 +61,10 @@ jobs:
 
       - name: Build
         run: |
-          dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./Template.app/Contents/MacOS
+          dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version="$TAG_NAME" -o ./Template.app/Contents/MacOS
           mv ./Template.app "./Yesser Calculator.app"
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Compress
         run: tar -cvzf compress.tar.gz "./Yesser Calculator.app"
@@ -74,6 +81,8 @@ jobs:
   build-linux:
     name: Build for Linux
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -87,8 +96,10 @@ jobs:
         run: dotnet tool restore
 
       - name: Build
-        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
-      
+        run: dotnet publish YesserCalculator/YesserCalculator.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+
       - name: Compress
         run: tar -cvzf compress.tar.gz ./release/*
 
@@ -100,10 +111,43 @@ jobs:
           asset_name: Linux-$tag.tar.gz
           tag: ${{ github.ref }}
           overwrite: true
-          
+
+  build-extensions:
+    strategy:
+      matrix:
+        project:
+          [
+            "YesserCalculator.ExponentOperations",
+            "YesserCalculator.TrigonometryOperations",
+          ]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@main
+      - name: Install .NET 10.0.x
+        uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: "10.0.x"
+      - name: Build
+        run: dotnet publish ${{ matrix.project }}/${{ matrix.project }}.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+      - name: Upload binaries to release
+        uses: svenstaro/upload-release-action@v2
+        with:
+          repo_token: ${{ secrets.GITHUB_TOKEN }}
+          file: release/${{ matrix.project }}.dll
+          asset_name: ${{ matrix.project }}.dll
+          tag: ${{ github.ref }}
+          overwrite: true
+
   build-package:
     name: Build Extension package
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -118,8 +162,10 @@ jobs:
 
       - name: Build
         run: |
-          dotnet build YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version=${{ github.event.release.tag_name }}
-          dotnet pack YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version=${{ github.event.release.tag_name }} -o ./release
+          dotnet build YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version="$TAG_NAME"
+          dotnet pack YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Publish NuGet package
         run: |
@@ -131,6 +177,8 @@ jobs:
   build-templates:
     name: Build Extension templates
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -144,7 +192,9 @@ jobs:
         run: dotnet tool restore
 
       - name: Build
-        run: dotnet pack YesserCalculator.ExtensionTemplates/YesserCalculator.ExtensionTemplates.csproj -c Release -p:PackageVersion=${{ github.event.release.tag_name }} -o ./release
+        run: dotnet pack YesserCalculator.ExtensionTemplates/YesserCalculator.ExtensionTemplates.csproj -c Release -p:PackageVersion="$TAG_NAME" -o ./release
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
 
       - name: Publish NuGet package
         run: |

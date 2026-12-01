@@ -1,6 +1,6 @@
 using YesserCalculator.Extension;
 
-namespace YesserCalculator.BaseOperations.Trigonometry;
+namespace YesserCalculator.Operations.Trigonometry;
 
 public class SineRad : IOperation
 {
