@@ -50,6 +50,16 @@
   </screenshots>
 
   <releases>
+    <release version="1.4.0" date="2026-12-01">
+      <description>
+        <p>Split base operations extension into multiple separate extensions.</p>
+        <p>
+          Extensions now load from the app installation location, Flatpak app/extensions and (as before) user AppData.
+          Extensions from the app installation location and Flatpak take precedence over user-installed extensions in AppData.
+        </p>
+        <p>Bumped dependency versions.</p>
+      </description>
+    </release>
     <release version="1.3.0" date="2026-05-04">
       <description>
         <p>Added n×e operation.</p>
