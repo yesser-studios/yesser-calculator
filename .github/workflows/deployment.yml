@@ -66,6 +66,14 @@ jobs:
         env:
           TAG_NAME: ${{ github.event.release.tag_name }}
 
+      - name: Edit Info.plist
+        run: |
+          plist="./Yesser Calculator.app/Contents/Info.plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $TAG_NAME" "$plist"
+          /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $TAG_NAME" "$plist"
+        env:
+          TAG_NAME: ${{ github.event.release.tag_name }}
+
       - name: Compress
         run: tar -cvzf compress.tar.gz "./Yesser Calculator.app"
 
