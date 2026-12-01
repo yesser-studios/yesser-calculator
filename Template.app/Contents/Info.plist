@@ -2,19 +2,21 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-    <key>CFBundleName</key>
+	<key>CFBundleName</key>
 	<string>YesserCalculator</string>
-    <key>CFBundleDisplayName</key>
+	<key>CFBundleDisplayName</key>
 	<string>Yesser Calculator</string>
-    <key>CFBundleIdentifier</key>
+	<key>CFBundleIdentifier</key>
 	<string>io.github.yesserstudios.yessercalculator</string>
-    <key>CFBundleVersion</key>
+	<key>CFBundleVersion</key>
 	<string>1.0.0</string>
-    <key>CFBundlePackageType</key>
-    <string>APPL</string>
-    <key>CFBundleExecutable</key>
-    <string>YesserCalculator</string>
-    <key>CFBundleIconFile</key>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0.0</string>
+	<key>CFBundlePackageType</key>
+	<string>APPL</string>
+	<key>CFBundleExecutable</key>
+	<string>YesserCalculator</string>
+	<key>CFBundleIconFile</key>
 	<string>YesserCalculator.png</string>
 </dict>
 </plist>
