@@ -156,6 +156,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -170,16 +171,19 @@ jobs:
 
       - name: Build
         run: |
-          dotnet build YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version="$TAG_NAME"
           dotnet pack YesserCalculator.Extension/YesserCalculator.Extension.csproj -c Release -p:Version="$TAG_NAME" -o ./release
         env:
           TAG_NAME: ${{ github.event.release.tag_name }}
 
+      - name: Login to NuGet
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: YesserStudios
+
       - name: Publish NuGet package
         run: |
-          foreach($file in (Get-ChildItem "${{ env.NuGetDirectory }}" -Recurse -Include *.nupkg)) {
-              dotnet nuget push $file --api-key "${{ secrets.NUGET_APIKEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          }
+          dotnet nuget push ./release/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
         shell: pwsh
 
   build-templates:
@@ -187,6 +191,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@main
@@ -204,9 +209,13 @@ jobs:
         env:
           TAG_NAME: ${{ github.event.release.tag_name }}
 
+      - name: Login to NuGet
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: YesserStudios
+
       - name: Publish NuGet package
         run: |
-          foreach($file in (Get-ChildItem "${{ env.NuGetDirectory }}" -Recurse -Include *.nupkg)) {
-              dotnet nuget push $file --api-key "${{ secrets.NUGET_APIKEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
-          }
+          dotnet nuget push ./release/*.nupkg --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" --source https://api.nuget.org/v3/index.json --skip-duplicate
         shell: pwsh
