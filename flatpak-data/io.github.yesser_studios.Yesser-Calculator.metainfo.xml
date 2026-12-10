@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
   <id>io.github.yesser_studios.Yesser-Calculator</id>
-  
+
   <name>Yesser Calculator</name>
   <summary>Extend your calculator</summary>
 
@@ -10,7 +10,9 @@
   <url type="bugtracker">https://github.com/yesser-studios/yesser-calculator/issues</url>
 
   <icon type="stock">io.github.yesser_studios.Yesser-Calculator</icon>
-  <icon type="remote">https://raw.githubusercontent.com/yesser-studios/yesser-calculator/fb316283967b473463122b98b9ae70fab74b53d6/flatpak-data/io.github.yesser_studios.Yesser_Calculator.svg</icon>
+  <icon type="remote">
+    https://raw.githubusercontent.com/yesser-studios/yesser-calculator/fb316283967b473463122b98b9ae70fab74b53d6/flatpak-data/io.github.yesser_studios.Yesser_Calculator.svg
+  </icon>
   <content_rating type="oars-1.1" />
 
   <categories>
@@ -21,30 +23,39 @@
   <developer id="io.github.yesserstudios">
     <name>Yesser Studios</name>
   </developer>
-  
+
   <metadata_license>FSFAP</metadata_license>
   <project_license>GPL-3.0-only</project_license>
-  
+
   <supports>
     <control>pointing</control>
     <control>keyboard</control>
     <control>touch</control>
   </supports>
-  
+
+  <branding>
+    <color type="primary" scheme_preference="light">#8ff0a4</color>
+    <color type="primary" scheme_preference="dark">#00562e</color>
+  </branding>
+
   <description>
     <p>
       Yesser Calculator is an extensible calculator app made using .NET and Avalonia.
     </p>
   </description>
-  
+
   <launchable type="desktop-id">io.github.yesser_studios.Yesser-Calculator.desktop</launchable>
   <screenshots>
     <screenshot type="default" environment="gnome">
-      <image>https://github.com/yesser-studios/yesser-calculator/blob/master/flatpak-data/screenshots/1.png?raw=true</image>
+      <image>
+        https://github.com/yesser-studios/yesser-calculator/blob/master/flatpak-data/screenshots/1.png?raw=true
+      </image>
       <caption>Window in light mode</caption>
     </screenshot>
     <screenshot environment="gnome:dark">
-      <image>https://github.com/yesser-studios/yesser-calculator/blob/master/flatpak-data/screenshots/2.png?raw=true</image>
+      <image>
+        https://github.com/yesser-studios/yesser-calculator/blob/master/flatpak-data/screenshots/2.png?raw=true
+      </image>
       <caption>Window in dark mode</caption>
     </screenshot>
   </screenshots>
@@ -54,8 +65,10 @@
       <description>
         <p>Split base operations extension into multiple separate extensions.</p>
         <p>
-          Extensions now load from the app installation location, Flatpak app/extensions and (as before) user AppData.
-          Extensions from the app installation location and Flatpak take precedence over user-installed extensions in AppData.
+          Extensions now load from the app installation location, Flatpak app/extensions and (as
+          before) user AppData.
+          Extensions from the app installation location and Flatpak take precedence over
+          user-installed extensions in AppData.
         </p>
         <p>Bumped dependency versions.</p>
       </description>
@@ -68,7 +81,10 @@
     <release version="1.2.0" date="2025-09-28">
       <description>
         <p>Added several new functions for exponent operations and trigonometry.</p>
-        <p>Added a popup to show after installing extensions to let you know you need to restart the app to load them.</p>
+        <p>
+          Added a popup to show after installing extensions to let you know you need to restart the
+          app to load them.
+        </p>
       </description>
     </release>
     <release version="1.1.5" date="2025-09-27">
