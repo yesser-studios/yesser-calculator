@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>io.github.yesser_studios.Yesser_Calculator.Extension.TrigonometryOperations</id>
+  <extends>io.github.yesser_studios.Yesser-Calculator</extends>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+
+  <name>Trigonometry Operations</name>
+  <summary>Adds trigonometry operations to Yesser Calculator</summary>
+  <developer id="io.github.yesserstudios">
+    <name>Yesser Studios</name>
+  </developer>
+
+  <url type="homepage">https://github.com/yesser-studios/yesser-calculator</url>
+  <url type="vcs-browser">https://github.com/yesser-studios/yesser-calculator/tree/master/</url>
+  <url type="bugtracker">https://github.com/yesser-studios/yesser-calculator/issues</url>
+
+  <description>
+    <p>
+      Adds the following operations to your calculator:
+    </p>
+    <ul>
+      <li>Sine</li>
+      <li>Cosine</li>
+      <li>Tangent</li>
+      <li>Cotangent</li>
+      <li>Multiply by Pi</li>
+    </ul>
+    <p>
+      Sine, cosine, tangent and cotangent come in both degrees and radians variants.
+    </p>
+  </description>
+</component>

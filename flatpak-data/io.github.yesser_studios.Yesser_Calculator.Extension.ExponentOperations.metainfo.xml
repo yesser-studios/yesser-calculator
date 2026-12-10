@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="addon">
+  <id>io.github.yesser_studios.Yesser_Calculator.Extension.ExponentOperations</id>
+  <extends>io.github.yesser_studios.Yesser-Calculator</extends>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+
+  <name>Exponent Operations</name>
+  <summary>Adds exponential operations to Yesser Calculator</summary>
+  <developer id="io.github.yesserstudios">
+    <name>Yesser Studios</name>
+  </developer>
+
+  <url type="homepage">https://github.com/yesser-studios/yesser-calculator</url>
+  <url type="vcs-browser">https://github.com/yesser-studios/yesser-calculator/tree/master/</url>
+  <url type="bugtracker">https://github.com/yesser-studios/yesser-calculator/issues</url>
+
+  <description>
+    <p>
+      Adds the following operations to your calculator:
+    </p>
+    <ul>
+      <li>Power</li>
+      <li>Root</li>
+      <li>Factorial</li>
+      <li>Logarithm</li>
+      <li>Natural Logarithm</li>
+      <li>Multiply by Euler's number</li>
+    </ul>
+  </description>
+</component>
