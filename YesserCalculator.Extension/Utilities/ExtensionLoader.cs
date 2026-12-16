@@ -7,7 +7,7 @@ namespace YesserCalculator.Utilities;
 
 public static class ExtensionLoader
 {
-    public static bool TryLoadExtension(string path, out IEnumerable<IOperation> operations, out Exception? exception,
+    public static bool TryLoadExtension(string path, out IEnumerable<OperationGroup> operations, out Exception? exception,
         out IExtension? extension)
     {
         operations = [];
@@ -81,7 +81,10 @@ public static class ExtensionLoader
                 }
 
                 loadedIds.Add(extension.Id);
-                operations.AddRange(newOperations);
+                foreach (var group in newOperations)
+                {
+                    operations.AddRange(group.Operations);
+                }
                 loadedExtensions.Add(extension);
             }
         }
